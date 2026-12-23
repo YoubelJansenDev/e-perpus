@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --font-newsreader: "Newsreader", Georgia, serif;
+  --font-plus-jakarta-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-navy-primary: #17264f;
+  --color-navy-surface: #344b8b;
+  --color-ink-heading: #172349;
+  --color-accent-blue: #294bb8;
+  --color-accent-blue-hover: #1f3c96;
+  --color-accent-soft: #edf1ff;
+  --color-map-highlight: #dfe7ff;
+  --color-gold-accent: #e5a65f;
+  --color-page-bg: #f9f8f4;
+  --color-card-surface: #ffffff;
+  --color-footer-surface: #f0efe9;
+  --color-table-header: #edf0f7;
+  --color-row-subtle: #f8f9fc;
+  --color-border-soft: #dce1ec;
+  --color-text-muted: #55617c;
+  --color-text-placeholder: #6a748c;
+  --color-success-bg: #e3f3eb;
+  --color-success-fg: #21664f;
+  --color-warning-bg: #ffebd9;
+  --color-warning-fg: #945527;
+  --color-error-bg: #fbe3e3;
+  --color-error-fg: #922c38;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+html,
+body {
+  background-color: #f9f8f4;
+  color: #172349;
+  font-family: var(--font-plus-jakarta-sans), "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}

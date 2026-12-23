@@ -1,0 +1,29 @@
+# Environment & Secrets (Security Checklist Poin 6)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Database SQL (private — executed manually by user in DBeaver)
+Backend/migrations/*.sql
+Backend/**/*.sql
+
+# Node / Next.js
+Frontend/node_modules/
+Frontend/.next/
+Frontend/out/
+
+# Go / Backend
+Backend/bin/
+Backend/tmp/
+*.exe
+*.test
+*.out
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
