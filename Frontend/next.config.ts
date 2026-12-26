@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const apiOrigin = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+const publicApiOrigin = process.env.NEXT_PUBLIC_API_URL?.trim() || "";
+const backendInternalUrl =
+  process.env.BACKEND_INTERNAL_URL?.replace(/\/+$/, "") ||
+  "http://localhost:8080";
+
+const connectSrc = publicApiOrigin
+  ? `connect-src 'self' ${publicApiOrigin}`
+  : "connect-src 'self'";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -11,7 +18,7 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `connect-src 'self' ${apiOrigin}`,
+      connectSrc,
       "img-src 'self' data: blob:",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
@@ -31,6 +38,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendInternalUrl}/api/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
